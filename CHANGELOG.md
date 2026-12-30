@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added a privacy-preserving analytics library with consent, event schema, bucket properties, daily aggregate counts, geometric noise on counts, and batch flushing.
 - Initial project structure from the factory utility template.

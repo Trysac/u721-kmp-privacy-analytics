@@ -3,32 +3,28 @@
 ## Running
 
 ```sh
-java scripts/Gradle.java test   # JUnit 5 and jqwik tests
-java scripts/Check.java         # every gate, as CI and the factory run it
+./gradlew test
 ```
+
+The build compiles the library and runs the JUnit 5 tests from `src/test/kotlin`.
 
 ## Policy
 
-- Line coverage of the library (measured by Kover) must stay at or above 80 %; the gate fails
-  below it.
-- Tests exercise the public API. They assert every observable effect: returned values, thrown
-  exceptions (`assertThrows<T>`) and their messages.
-- Property tests (jqwik `@Property`) state invariants such as idempotence or round trips.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+- Tests are deterministic: they use fixed `java.time.Clock` instances for days and seeded `kotlin.random.Random` where noise is tested. They use no network or remote service.
+- Tests exercise the public API and assert returned values, stored counts, JSON payloads, and exceptions (`assertThrows`).
+- There are no property-based tests and no external conformance suite.
 
 ## Tiers
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Tag the test class or function
-  with `@Tag("conformance")`; the Gradle test task excludes the tag unless `FABRICA_CI=1`, while
-  the lint gate always compiles it. The CI `conformance` job sets `FABRICA_CI=1` and runs the full
-  suite. Tools are installed by the optional `ci/conformance-setup.sh` (bash, CI only; verify every
-  download against a pinned SHA-256), and tests skip cleanly (`Assumptions.assumeTrue`) when their
-  tool is missing.
+The current test sources define one tier: JUnit 5 tests run by the Gradle `test` task. There are no tagged conformance tests, CI-only tests, or tests that require a download or external tool.
 
 ## Layout
 
-Tests live in `src/test/kotlin/` in the library's package, one `*Test.kt` class per area.
-Fixtures and golden files go in `src/test/resources/fixtures/`.
+Tests live in `src/test/kotlin/io/github/trysac/kmp_privacy_analytics/`:
+
+- `AnalyticsTest.kt`: consent gating, unknown events, valid and invalid properties, bucket conversion and out-of-range values, `setConsent(Denied)` deletion, finished-day-only flushing, `minimumCount`, retry behavior after sender failure, batch ID reuse and differences between days, `explain` matching the next flush, noise in flushed output, same noisy payload on explain and retries, rebuilding a prepared batch with the same ID when counts change, independence from event order, `maxKeys` enforcement through recording, enum/bool/bucket schemas, reserved `other` rejection, and JSON escaping.
+- `BucketTest.kt`: range labels, values on and outside the boundaries, and invalid boundaries.
+- `InMemoryAnalyticsStorageTest.kt`: increment/retrieval, `maxKeys` overflow into `"other"`, repeated overflow, a limit of 1, invalid `maxKeys`, `clearDay`, and `clearAll`.
+- `NoiseTest.kt`: non-negative output, the noise distribution, the effect of epsilon, zero count, the largest count, and rejection of non-positive epsilon.
+
+No fixture or resource files are present in the test sources.

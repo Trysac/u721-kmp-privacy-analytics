@@ -1,0 +1,17 @@
+Third-party notices of u721-kmp-privacy-analytics
+
+This software uses the packages below. Each one keeps its own license.
+
+================================================================================
+org.jetbrains.kotlin:kotlin-stdlib 2.4.21 (maven)
+License: Apache-2.0
+Source: https://central.sonatype.com/artifact/org.jetbrains.kotlin/kotlin-stdlib/2.4.21
+
+The license text was not found in the installed package.
+
+================================================================================
+org.jetbrains:annotations 13.0 (maven)
+License: Apache-2.0
+Source: https://central.sonatype.com/artifact/org.jetbrains/annotations/13.0
+
+The license text was not found in the installed package.
