@@ -1,14 +1,14 @@
 # kmp-privacy-analytics
 
-> Collects app analytics with consent, an event allowlist, no identifiers and daily local counts before anything leaves the device Kotlin library `io.github.trysac:kmp-privacy-analytics`, package
-> `io.github.trysac.kmp_privacy_analytics`, MIT licensed, Kotlin 2 on Java >= 21, standard library only.
+> Kotlin/JVM library `io.github.trysac:kmp-privacy-analytics`, package `io.github.trysac.kmp_privacy_analytics`, MIT licensed, Kotlin 2 on Java >= 21, standard library only. Records app analytics with consent, an event allowlist, no identifiers, and daily local aggregate counts before data leaves the device.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [README](README.md): problem, installation, usage example, public API
+- [Architecture](docs/ARCHITECTURE.md): components, data flow, storage model, batch JSON, noise
+- [Testing](docs/TESTING.md): running tests and current test files
+- [Security](docs/SECURITY.md): threat model and publishing status
+- [Project](docs/PROJECT.md): objective, scope, effort metrics
 
 ## Optional
 

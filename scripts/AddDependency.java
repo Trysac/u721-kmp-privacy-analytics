@@ -199,7 +199,10 @@ public final class AddDependency {
     if (deps == null) {
       throw new Refused("build.gradle.kts has no top-level dependencies { } block");
     }
-    String block = text.substring(deps[0], deps[1]);
+    // A testRuntimeOnly line of the template does not let the tests compile against the artifact,
+    // so it does not count as a declaration; Gradle resolves both to one version.
+    String block =
+        text.substring(deps[0], deps[1]).replaceAll("(?m)^\\s*testRuntimeOnly\\(.*$", "");
     if (block.contains("\"" + group + ":" + artifact + ":")
         || block.contains("\"" + group + ":" + artifact + "\"")) {
       throw new Refused(group + ":" + artifact + " is already declared");
